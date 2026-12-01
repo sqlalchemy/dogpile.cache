@@ -117,7 +117,6 @@ mypy = [
     "types-decorator",
     "types-redis",
     "redis",
-    "valkey",
     "Mako",
     "decorator",
 ]
@@ -162,6 +161,11 @@ disallow_untyped_defs = false
 disallow_untyped_calls = false
 ignore_missing_imports = true
 warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# treat valkey as Any; its annotations vary across releases
+module = ["valkey", "valkey.*"]
+follow_imports = "skip"
 
 [tool.pytest.ini_options]
 addopts = "--tb native -v -r fxX  -p no:logging -p no:warnings"

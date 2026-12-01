@@ -261,7 +261,7 @@ class ValkeyBackend(BytesBackend):
         if not keys:
             return []
         values = self.reader_client.mget(keys)
-        return [v if v is not None else NO_VALUE for v in values]  # type: ignore   # noqa: E501
+        return [v if v is not None else NO_VALUE for v in values]
 
     def set_serialized(self, key, value):
         if self.valkey_expiration_time:
@@ -598,15 +598,15 @@ class ValkeyClusterBackend(ValkeyBackend):
         import valkey.cluster
 
     def _create_client(self):
-        valkey_cluster: valkey.cluster.ValkeyCluster[typing.Any]  # type: ignore   # noqa: E501
+        valkey_cluster: valkey.cluster.ValkeyCluster[typing.Any]
         if self.url is not None:
             valkey_cluster = valkey.cluster.ValkeyCluster.from_url(
                 self.url, **self.connection_kwargs
             )
         else:
-            valkey_cluster = valkey.cluster.ValkeyCluster(  # type: ignore   # noqa: E501
+            valkey_cluster = valkey.cluster.ValkeyCluster(
                 startup_nodes=self.startup_nodes,
                 **self.connection_kwargs,
             )
-        self.writer_client = typing.cast(valkey.Valkey[bytes], valkey_cluster)  # type: ignore   # noqa: E501
+        self.writer_client = typing.cast(valkey.Valkey[bytes], valkey_cluster)
         self.reader_client = self.writer_client

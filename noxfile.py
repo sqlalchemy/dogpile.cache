@@ -26,6 +26,7 @@ PYTHON_VERSIONS = [
     "3.13t",
     "3.14",
     "3.14t",
+    "3.15",
 ]
 TARGETS = [
     "generic",
